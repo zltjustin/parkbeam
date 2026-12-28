@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>停车二级诱导系统 · 正式管理</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192e46;background:#f3f6fa;font:14px/1.6 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}button,input,select{font:inherit;color:inherit;background:white;border:1px solid #d8e0ea;border-radius:6px;padding:7px 12px}
+button{cursor:pointer}button:hover{border-color:#2267d6;color:#2267d6}button:disabled{opacity:.45;cursor:default}
+.primary,.primary:hover{background:#2062ce;color:white;border-color:#2062ce}
+aside{position:fixed;width:208px;inset:0 auto 0 0;background:#112942;color:#cedced;padding:26px 14px;overflow:auto}
+.brand{font-size:17px;font-weight:bold;display:flex;align-items:center;gap:9px}
+.logo{display:inline-grid;place-items:center;color:white;background:#3177ee;width:34px;height:34px;border-radius:10px;font:bold 23px Arial}
+aside small{display:block;color:#94abc4;margin:38px 14px 12px}
+nav button,aside p{width:100%;text-align:left;padding:12px 16px;margin:3px 0;border:none;background:none;color:inherit;display:flex;gap:14px;align-items:center}
+nav button:hover,nav button.on{background:#225fbe;color:white}aside p{color:#8ba2ba;padding-block:8px}
+main{margin-left:208px;padding:0 3% 32px}header,.line,footer,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{height:64px;border-bottom:1px solid #dfe6ef;color:#55677d}.tools{justify-content:flex-start}
+h1{font-size:24px;margin:24px 0 18px}h2{font-size:16px;margin:0}
+section,article,dialog{background:white;border:1px solid #e0e7ef;border-radius:11px;box-shadow:0 2px 5px #19355204}
+section{margin-bottom:18px;overflow:auto}.pad,article,footer{padding:18px 21px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px;margin-bottom:18px}
+strong{display:block;font-size:26px;margin:8px 0 2px;line-height:1.4}
+small,.muted,label{font-size:13px;color:#63758b}
+.tag{display:inline-block;background:#e8f7f2;color:#08735b;border-radius:5px;padding:3px 9px;font-size:13px}
+.warn{background:#fff3dd;color:#975300}.gray{background:#edf1f6;color:#53657b}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-size:13px}
+td,th{padding:14px 18px;border-top:1px solid #edf0f5}th{background:#f7f9fc;color:#566b81;font-weight:500}tbody tr:hover{background:#f7faff}
+.link{border:0;background:none;padding:3px;color:#1e60c3}.num{font:bold 18px Arial;color:#195bb9}
+form.tools{align-items:end}label>*{display:block;margin-top:5px}input[type=checkbox]{display:inline;vertical-align:middle;margin:0 5px}
+#auth{width:min(415px,95%);margin:12vh auto;padding:36px}#auth input,#auth button{width:100%;margin:7px 0 18px}
+dialog{width:min(580px,95%);padding:25px;color:inherit}dialog::backdrop{background:#10283f66}pre{background:#f1f5fa;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere}
+#error,#message{color:#b44622}svg{width:18px;height:18px}
+@media(max-width:850px){aside{position:static;width:auto;padding:12px}aside small,aside p{display:none}nav{display:flex;flex-wrap:wrap}nav button{width:auto;padding:8px}main{margin:0}header{height:auto;padding:10px 0}}
+.lotbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lotbar input{width:240px}.lotbar .push{margin-left:auto}
+.lotlist td,.lotlist th{padding:15px 12px}.lotlist td:first-child,.lotlist th:first-child{padding-left:20px}
+.lotlist td small{display:block;max-width:210px;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.lotlist .link{margin-right:8px}.lotlist .off{color:#ab5019}
+.lotlist b{display:inline-block;max-width:210px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+.lotlist th:last-child,.lotlist td:last-child{position:sticky;right:0;background:#fff;border-left:1px solid #edf0f5}
+.lotlist th:last-child{background:#f7f9fc}
+.summary{display:flex;flex-wrap:wrap;padding:20px 0;gap:16px 0}
+.summary div{flex:1;min-width:125px;padding:0 22px;border-right:1px solid #e4eaf1}.summary div:last-child{border:0}
+.summary strong{margin:5px 0 0}.summary strong small{margin-left:7px;font-weight:400}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.formgrid .wide{grid-column:1/-1}.formgrid input:not([type=checkbox]),.formgrid select{width:100%;color:#192e46}
+.formgrid input[readonly]{background:#f3f6fa;color:#62738b}
+#panel{width:min(620px,94%);max-height:87vh}#panel.wide{width:min(900px,94%)}
+#panel footer{padding:16px 0 0;justify-content:flex-end;border-top:1px solid #edf0f5}
+#panel p,#panel dd{overflow-wrap:anywhere}#panel h2{font-size:19px}
+#panel dl{display:grid;grid-template-columns:110px 1fr;gap:12px}
+#panel dt{color:#64758a}#panel dd{margin:0}
+#notice{margin-bottom:12px;white-space:normal;padding:10px 16px}
+#formError{color:#ae461a;margin:8px 0}.danger{background:#a8431e;color:white}
+@media(max-width:650px){.formgrid{grid-template-columns:1fr}.lotbar .push{margin:0}}
+.bad{background:#ffebeb;color:#ab2433}
+.monGrid{display:grid;grid-template-columns:minmax(250px,2fr) minmax(0,3fr);gap:16px}
+.monGrid meter{display:block;width:100%;height:14px;margin:6px 0 14px;accent-color:#2062ce}
+.monGrid svg{width:100%;display:block;max-height:174px}
+.monGrid select{max-width:150px}
+.monDetails summary{cursor:pointer;color:#185dbb}
+.monDetails div{padding:7px 0;border-bottom:1px solid #edf0f5}
+.monAlerts{border-left:4px solid #d88d18}
+.monAlerts.bad{border-color:#ab2433}
+.monAlerts.gray{border-color:#8495a9}
+.monOld{opacity:.76}
+@media(max-width:1100px){.monGrid{grid-template-columns:1fr;gap:0}}
+</style>
+<section id="auth" hidden>
+<div class="brand"><span class="logo">P</span>停车二级诱导系统</div>
+<h1 id="welcome"></h1>
+<p class="muted">正式接收管理 · 仅限授权管理员</p>
+<form id="login"><label>管理员账号<input id="user" required autocomplete="username" maxlength="48" placeholder="自行设置本地名称"></label>
+<label>管理员密码<input required type="password" id="password" minlength="12" maxlength="128" placeholder="12 至 128 个字符"></label>
+<button class="primary" id="submit">登录</button><div id="message" role="alert"></div></form></section>
+<div id="shell" hidden>
+<aside><div class="brand"><span class="logo">P</span>停车二级诱导系统</div>
+<small>运维管理</small><nav></nav>
+<small>后续功能 · 未开放</small><p>发布记录</p><p>系统设置</p></aside>
+<main><header><div class="tools"><span class="tag warn">正式管理</span>北京时间 UTC+8</div>
+<div class="tools">本地用户<button id="logout" class="link">退出登录</button></div></header>
+<div class="line"><h1 id="title"></h1><div class="tools"><small id="stamp"></small><label><input type="checkbox" id="auto" checked>每 30 秒刷新</label><button id="refresh">↻　刷新</button></div></div>
+<div id="error" role="alert"></div><div id="notice" role="status" hidden></div><div id="top"></div>
+<section id="screenList" hidden>
+<div class="lotbar pad">
+<input id="sq" type="search" aria-label="搜索屏幕" placeholder="编号、安装点位或屏位">
+<select id="ss" aria-label="在线状态"><option value="">全部状态</option><option>在线</option><option>离线</option><option>未知</option></select>
+<select id="sb" aria-label="绑定停车场"></select>
+<select id="sp" aria-label="屏幕规格"></select>
+<button id="resetScreen">重置</button><button id="syncScreens" class="push">同步状态</button><button id="vendorLogin">重新登录设备服务商平台</button><button class="primary" id="addScreen">＋ 新增屏幕</button>
+</div><div id="screenRows"></div></section>
+<section id="manage" hidden>
+<div class="lotbar pad">
+<input type="search" id="findLot" aria-label="搜索停车场" placeholder="搜索编号、名称或地址">
+<select id="permit" aria-label="接收授权"><option value="">全部授权状态</option><option value="1">已启用</option><option value="0">已停用</option></select>
+<button id="actions" class="push">操作记录</button><button id="newLot" class="primary">＋ 新增停车场</button></div>
+<div id="lotRows"></div></section>
+<section id="filters" hidden><form class="tools pad" id="search">
+<label>停车场<select id="lot"><option value="">全部停车场</option></select></label>
+<label hidden>停车场编号<input id="errorLot" maxlength="64" placeholder="含未授权编号"></label>
+<label hidden>错误类型<select id="code"><option value="">全部错误</option>
+<option>INVALID_BODY</option><option>INVALID_TIME</option><option>INVALID_SPACES</option>
+<option>LOT_DENIED</option><option>UNAUTHORIZED</option><option>EVENT_ID_CONFLICT</option>
+<option>TIME_CONFLICT</option><option>NOT_READY</option><option>STORE_UNAVAILABLE</option><option>OTHER</option>
+</select></label>
+<label>接收起始（含）<input type="datetime-local" id="start"></label>
+<label>接收截止（不含）<input type="datetime-local" id="end"></label>
+<label hidden>数据范围<select id="archive"><option value="false">正式事件</option><option value="true">历史实测</option></select></label>
+<label>处理结果<select id="result"><option value="">全部结果</option><option value="ACCEPTED">已更新</option><option value="STALE">迟到未覆盖</option></select></label>
+<button class="primary">查询</button><button type="button" id="clear">重置</button></form></section>
+<div id="content"></div>
+<small id="footnote">平台按变化推送。静默期间保留最近一次更新值，无法据此判断链路故障或数据失效。</small></main></div>
+<dialog><div class="line"><h2>事件详情</h2><button id="close">关闭</button></div><div id="detail"></div></dialog>
+<dialog id="panel" aria-labelledby="panelTitle"></dialog>
+<script src="/receive.js" defer></script><script src="/lots.js" defer></script><script src="/screens.js" defer></script><script src="/monitor.js" defer></script></html>

@@ -1,0 +1,10 @@
+[Unit]
+Description=Check parking service progress every 30 seconds
+
+[Timer]
+OnBootSec=1min
+OnUnitInactiveSec=20s
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "800101",
+    "spec": "48×32 模拟屏",
+    "online": true,
+    "model": "Virtual",
+    "up": ""
+  },
+  {
+    "id": "800102",
+    "spec": "48×32 模拟屏",
+    "online": true,
+    "model": "Virtual",
+    "up": ""
+  },
+  {
+    "id": "800103",
+    "spec": "48×32 模拟屏",
+    "online": false,
+    "model": "Virtual",
+    "up": ""
+  },
+  {
+    "id": "800104",
+    "spec": "48×32 模拟屏",
+    "online": true,
+    "model": "Virtual",
+    "up": ""
+  }
+]
